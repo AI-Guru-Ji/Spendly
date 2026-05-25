@@ -25,7 +25,7 @@
         </p>
         <div class="hero-actions">
             <a href="{{ url_for('register') }}" class="btn-primary">Create free account</a>
-            <a href="#features" class="btn-primary">See how it works</a>
+            <a href="#" class="btn-primary" data-modal-open="video-modal">See how it works</a>
         </div>
         <div class="hero-visual">
             <div class="mock-window">
@@ -104,4 +104,57 @@
     </div>
 </section>
 
+<div class="video-modal" id="video-modal" role="dialog" aria-modal="true" aria-label="How Spendly works" hidden>
+    <div class="video-modal-backdrop" data-modal-close></div>
+    <div class="video-modal-dialog">
+        <button type="button" class="video-modal-close" data-modal-close aria-label="Close video">&times;</button>
+        <div class="video-modal-frame">
+            <iframe
+                id="video-iframe"
+                data-src="https://www.youtube.com/embed/aqz-KE-bpKQ?autoplay=1&rel=0"
+                src="about:blank"
+                title="How Spendly works"
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                allowfullscreen></iframe>
+        </div>
+    </div>
+</div>
+
+{% endblock %}
+
+{% block scripts %}
+<script>
+(function () {
+    const trigger = document.querySelector('[data-modal-open="video-modal"]');
+    const modal = document.getElementById('video-modal');
+    if (!trigger || !modal) return;
+
+    const iframe = modal.querySelector('#video-iframe');
+    const videoSrc = iframe.dataset.src;
+
+    function openModal(e) {
+        e.preventDefault();
+        iframe.src = videoSrc;
+        modal.hidden = false;
+        document.body.style.overflow = 'hidden';
+    }
+
+    function closeModal() {
+        if (modal.hidden) return;
+        modal.hidden = true;
+        iframe.src = 'about:blank';
+        document.body.style.overflow = '';
+    }
+
+    trigger.addEventListener('click', openModal);
+
+    modal.querySelectorAll('[data-modal-close]').forEach(function (el) {
+        el.addEventListener('click', closeModal);
+    });
+
+    document.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape') closeModal();
+    });
+})();
+</script>
 {% endblock %}

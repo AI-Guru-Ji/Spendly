@@ -204,6 +204,80 @@
 .mock-progress-travel { background: #5b8fcd; }
 .mock-progress-bills  { background: #8b7ec9; }
 
+/* Video modal */
+
+.video-modal[hidden] {
+    display: none;
+}
+
+.video-modal {
+    position: fixed;
+    inset: 0;
+    z-index: 1000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 1.5rem;
+}
+
+.video-modal-backdrop {
+    position: absolute;
+    inset: 0;
+    background: rgba(15, 15, 15, 0.72);
+    cursor: pointer;
+}
+
+.video-modal-dialog {
+    position: relative;
+    width: 100%;
+    max-width: 920px;
+    background: var(--ink);
+    border-radius: 12px;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.4);
+}
+
+.video-modal-close {
+    position: absolute;
+    top: -2.75rem;
+    right: 0;
+    background: transparent;
+    color: var(--paper);
+    border: none;
+    font-size: 2rem;
+    line-height: 1;
+    cursor: pointer;
+    padding: 0.25rem 0.5rem;
+    font-family: var(--font-body);
+    transition: color 0.2s;
+}
+
+.video-modal-close:hover {
+    color: var(--paper-warm);
+}
+
+.video-modal-frame {
+    position: relative;
+    padding-top: 56.25%;
+    border-radius: 12px;
+    overflow: hidden;
+}
+
+.video-modal-frame iframe {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    border: 0;
+}
+
+@media (max-width: 640px) {
+    .video-modal-close {
+        top: -2.5rem;
+        right: 0.25rem;
+        font-size: 1.75rem;
+    }
+}
+
 /* Responsive */
 
 @media (max-width: 900px) {
