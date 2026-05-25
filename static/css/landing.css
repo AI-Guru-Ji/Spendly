@@ -1,0 +1,224 @@
+/* ------------------------------------------------------------------ */
+/* Landing hero — centered single column                               */
+/* ------------------------------------------------------------------ */
+
+.hero {
+    display: block;
+    padding: 4rem 2rem 4rem;
+    max-width: 1040px;
+    margin: 0 auto;
+    text-align: center;
+}
+
+.hero-inner {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0;
+}
+
+/* Badge */
+
+.hero-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.55rem;
+    background: var(--accent-light);
+    color: var(--accent);
+    font-size: 0.9rem;
+    font-weight: 500;
+    letter-spacing: 0;
+    text-transform: none;
+    padding: 0.5rem 1.1rem;
+    border-radius: 999px;
+    margin-bottom: 2rem;
+}
+
+.hero-badge-dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 999px;
+    background: var(--accent);
+    display: inline-block;
+}
+
+/* Title */
+
+.hero-title {
+    font-family: var(--font-body);
+    font-weight: 700;
+    font-size: clamp(2.5rem, 6.2vw, 4.5rem);
+    line-height: 1.1;
+    letter-spacing: -0.03em;
+    color: var(--ink);
+    margin-bottom: 1.5rem;
+}
+
+.hero-title em {
+    font-style: normal;
+    color: var(--accent);
+}
+
+/* Subtitle */
+
+.hero-subtitle {
+    font-size: 1.125rem;
+    color: var(--ink-muted);
+    line-height: 1.6;
+    max-width: 580px;
+    margin: 0 auto 2.5rem;
+}
+
+/* Actions */
+
+.hero-actions {
+    display: flex;
+    gap: 1rem;
+    justify-content: center;
+    margin-bottom: 3.5rem;
+}
+
+.hero-actions .btn-primary {
+    padding: 0.95rem 1.85rem;
+    font-size: 1rem;
+    font-weight: 600;
+    border-radius: 10px;
+}
+
+/* Mock window */
+
+.hero-visual {
+    width: 100%;
+    display: block;
+    justify-content: initial;
+}
+
+.mock-window {
+    background: var(--paper-warm);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 1.5rem;
+    width: 100%;
+    max-width: none;
+    box-shadow: 0 8px 30px rgba(0,0,0,0.04);
+    text-align: left;
+}
+
+.mock-window-chrome {
+    display: flex;
+    gap: 0.45rem;
+    padding-bottom: 1.25rem;
+}
+
+.chrome-dot {
+    width: 11px;
+    height: 11px;
+    border-radius: 999px;
+    display: inline-block;
+}
+
+.chrome-dot-red    { background: #e07a72; }
+.chrome-dot-yellow { background: #e8b94d; }
+.chrome-dot-green  { background: #7fc99a; }
+
+/* Stats row */
+
+.mock-stats {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 0.9rem;
+    margin-bottom: 0.9rem;
+}
+
+.mock-stat {
+    background: var(--paper-card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 1.1rem 1.35rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.4rem;
+}
+
+.mock-stat-label {
+    font-size: 0.85rem;
+    font-weight: 500;
+    color: var(--ink-muted);
+}
+
+.mock-stat-value {
+    font-family: var(--font-body);
+    font-size: 1.6rem;
+    font-weight: 700;
+    color: var(--ink);
+    letter-spacing: -0.01em;
+}
+
+.mock-stat-delta {
+    font-size: 0.85rem;
+    font-weight: 500;
+    color: var(--ink-muted);
+}
+
+.mock-stat-delta-up   { color: var(--danger); }
+.mock-stat-delta-good { color: var(--accent); }
+
+/* Progress card */
+
+.mock-progress {
+    background: var(--paper-card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 1.5rem 1.75rem;
+    display: flex;
+    flex-direction: column;
+    gap: 1.1rem;
+}
+
+.mock-progress-row {
+    display: grid;
+    grid-template-columns: 72px 1fr;
+    align-items: center;
+    gap: 1.25rem;
+}
+
+.mock-progress-label {
+    font-size: 0.95rem;
+    font-weight: 500;
+    color: var(--ink-soft);
+}
+
+.mock-progress-track {
+    height: 9px;
+    background: var(--border-soft);
+    border-radius: 999px;
+    overflow: hidden;
+}
+
+.mock-progress-bar {
+    height: 100%;
+    border-radius: 999px;
+}
+
+.mock-progress-food   { background: #e8a23e; }
+.mock-progress-travel { background: #5b8fcd; }
+.mock-progress-bills  { background: #8b7ec9; }
+
+/* Responsive */
+
+@media (max-width: 900px) {
+    .hero { padding: 3rem 1.5rem; }
+    .hero-visual { display: block; }
+}
+
+@media (max-width: 640px) {
+    .hero { padding: 2.5rem 1rem; }
+    .hero-actions {
+        flex-direction: column;
+        width: 100%;
+        max-width: 320px;
+    }
+    .hero-actions .btn-primary { width: 100%; }
+    .mock-stats { grid-template-columns: 1fr; }
+    .mock-progress-row { grid-template-columns: 64px 1fr; gap: 0.85rem; }
+}
